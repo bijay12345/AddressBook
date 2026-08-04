@@ -7,8 +7,9 @@ FastAPI + SQLite Address Book API
 - FastAPI
 - SQLAlchemy
 - SQLite
-- Alembic
 - Pytest
+
+I skipped the migrations using alembic since the minimal application only has one table and doesn't need additional configs for alembic.
 
 Run
 
