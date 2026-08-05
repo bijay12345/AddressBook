@@ -17,7 +17,7 @@ def create(db:Session, data: AddressCreate) -> Address:
 def get_address_by_id(db:Session, address_id: int) -> Address:
     return db.query(Address).filter(Address.id == address_id).first()
 
-def list_addresses(db:Session, limit: int, offset: int) -> List[Address] : 
+def list_addresses(db:Session, limit: int = None, offset: int =None) -> List[Address] : 
     return db.query(Address).offset(offset).limit(limit).all()
 
 def update_address(db:Session, address_id: int, data: AddressUpdate) -> Address:

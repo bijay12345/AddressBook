@@ -2,15 +2,22 @@ from app.core.config import settings
 from fastapi import FastAPI
 from app.core.logging import setup_logging
 import logging
-from app.core.exceptions import address_not_found_handler
+from app.core.exception import address_not_found_handler
 from app.services.address_service import AddressNotFoundError
-
-setup_logging()
+from app.api.address import router as address_router
+from app.core.database import engine, Base
 
 app = FastAPI(name=settings.APP_NAME, version="1.0.0")
+
+setup_logging()
 logger = logging.getLogger(__name__)
+
+# Handlers
 app.add_exception_handler(AddressNotFoundError, address_not_found_handler)
 
+# Routers
+app.include_router(address_router)
+Base.metadata.create_all(bind=engine)
 
 @app.get("/health")
 def health():

@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -9,8 +11,6 @@ class AddressCreate(BaseModel):
     country: str = Field(min_length=2, max_length=100)
     longitude: float = Field(ge=-90, le=90)
     latitude: float = Field(ge=-180, le=180)
-    created_at: str = Field(min_length=2, max_length=100)
-    updated_at: str = Field(min_length=2, max_length=100)
 
 class AddressUpdate(BaseModel):
     street: str | None = Field(default=None, min_length=2, max_length=100)
@@ -20,8 +20,6 @@ class AddressUpdate(BaseModel):
     country: str | None = Field(default=None, min_length=2, max_length=100)
     longitude: float | None = Field(default=None, ge=-90, le=90)
     latitude: float | None = Field(default=None, ge=-180, le=180)
-    created_at: str | None = Field(default=None, min_length=2, max_length=100)
-    updated_at: str | None = Field(default=None, min_length=2, max_length=100)
 
 class AddressRead(BaseModel):
     street: str
@@ -31,8 +29,8 @@ class AddressRead(BaseModel):
     country: str
     longitude: float
     latitude: float
-    created_at: str
-    updated_at: str
+    created_at: datetime
+    updated_at: datetime
     model_config = ConfigDict(
         from_attributes=True
     )
