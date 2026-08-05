@@ -22,6 +22,7 @@ class AddressUpdate(BaseModel):
     latitude: float | None = Field(default=None, ge=-180, le=180)
 
 class AddressRead(BaseModel):
+    id: int
     street: str
     city: str
     state: str
@@ -34,3 +35,6 @@ class AddressRead(BaseModel):
     model_config = ConfigDict(
         from_attributes=True
     )
+
+class NearbyAddress(AddressRead):
+    distance_km: float
