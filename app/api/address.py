@@ -4,13 +4,15 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.schemas.address import AddressUpdate, AddressCreate, AddressRead, NearbyAddress
 from app.services import address_service
+import logging
 
 router = APIRouter(prefix="/address", tags=["Addresses"])
 
+logger = logging.getLogger(__name__)
 
 @router.get("/search", response_model=List[NearbyAddress])
 def search_address(latitude: float = Query(ge=-90, le=90), longitude: float = Query(ge=-180, le=180), radius_km: float = Query(gt=0, le=100), db: Session = Depends(get_db)):
-    print("IN initial request")
+    logger.info(f"ADDRESS SEARCH [latitude={latitude} longitude={longitude} radius={radius_km}]")
     return address_service.search_nearby(db, latitude, longitude, radius_km)
 
 @router.post("", response_model=AddressRead)

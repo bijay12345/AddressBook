@@ -12,7 +12,8 @@ I skipped the migrations using alembic since the minimal application only has on
 
 
 
-To Run the application
+## Configure the application
+
 CREATE AND ACTIVATE A Virtual Environment
  - python -m venv venv
  - venv\Scripts\activate
