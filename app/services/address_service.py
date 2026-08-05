@@ -33,7 +33,7 @@ def delete_address(db:Session, address_id: int):
     return True
 
 
-def search_nearby(db:Session, latitude:float, longitude: float, radius_km: float) -> List[AddressNear]:
+def search_nearby(db:Session, latitude:float, longitude: float, radius_km: float) -> List[NearbyAddress]:
     candidates = address_repository.list_within_bounding_box(db, latitude, longitude, radius_km)
     result = []
     for candidate in candidates:
@@ -48,6 +48,8 @@ def search_nearby(db:Session, latitude:float, longitude: float, radius_km: float
                 country=candidate.country,
                 latitude=candidate.latitude,
                 longitude=candidate.longitude,
+                created_at = candidate.created_at,
+                updated_at = candidate.updated_at,
                 distance_km=round(
                     distance,
                     2
